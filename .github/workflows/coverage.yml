@@ -1,0 +1,31 @@
+name: MyString coverage
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Replay the input files and measure line coverage
+        shell: bash
+        run: |
+          docker run --rm --network none \
+            --mount "type=bind,source=$PWD,target=/repo,readonly" \
+            aflplusplus/aflplusplus@sha256:9b168a35bf0d5a270ed96b5017d7012805a8cedb37e40d9fea8f4e8c57200d24 \
+            bash /repo/scripts/coverage.sh | tee coverage.txt
+      - name: Upload the coverage report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mystring-coverage
+          path: coverage.txt
+          if-no-files-found: error

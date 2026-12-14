@@ -1,5 +1,7 @@
 # MyString AFL++ Fuzzing
 
+[![Проверка MyString](https://github.com/NikitosikRampage/mystring-afl-fuzzing/actions/workflows/coverage.yml/badge.svg?branch=main&event=push)](https://github.com/NikitosikRampage/mystring-afl-fuzzing/actions/workflows/coverage.yml)
+
 AFL++ автоматически подбирает входные данные для проверки класса строк `MyString` на C++17. Среди проверок есть пустые строки, отрицательные позиции, добавление строки к самой себе и ситуации, когда не удаётся выделить память.
 
 ## Как работает проверка
@@ -47,6 +49,10 @@ docker run --rm --network none --mount "type=bind,source=$root,target=/repo,read
 | gcov, 275 входных файлов | Выполнено 412 из 412 учитываемых строк `MyString.cpp` и 6 из 6 строк `MyString.h`. |
 
 Число запусков AFL++ зависит от скорости машины. Результат gcov относится к этой сборке и этому набору файлов.
+
+При изменениях в main или pull request GitHub Actions повторяет замер в Docker и сохраняет вывод gcov в артефакт mystring-coverage.
+
+[Подробный разбор входных данных и результаты длинного прогона](docs/testing.md)
 
 ## Файлы
 
