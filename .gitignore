@@ -1,0 +1,6 @@
+/findings/
+/build/
+*.gcda
+*.gcno
+*.gcov
+fuzz_io.txt
